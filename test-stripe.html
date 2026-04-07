@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Stripe Test</title>
+</head>
+<body>
+    <h1>Stripe Button Test</h1>
+    <button id="pay-button" style="padding: 20px; font-size: 18px; background: #667eea; color: white; border: none; border-radius: 8px; cursor: pointer;">
+        Pay $97 - Test
+    </button>
+
+    <script src="https://js.stripe.com/v3/"></script>
+    <script>
+        console.log('Script loaded');
+        
+        const stripe = Stripe('pk_test_51THwsQ0lnf05XgL9ohtd3ciloXeBMuiX2pJRZu9rehXSZDNG4KhElliteyqFwLSlVJYgFL4g1MWBOp63ARYRUICi00tveXLbJp');
+        console.log('Stripe initialized:', stripe);
+        
+        const button = document.getElementById('pay-button');
+        console.log('Button found:', button);
+        
+        button.addEventListener('click', function(e) {
+            console.log('Button clicked!');
+            e.preventDefault();
+            
+            stripe.redirectToCheckout({
+                lineItems: [{price: 'price_1TJepE0lnf05XgL95JUXNGoS', quantity: 1}],
+                mode: 'payment',
+                successUrl: window.location.origin + '/success.html',
+                cancelUrl: window.location.origin + '/cancel.html',
+            }).then(function(result) {
+                console.log('Checkout result:', result);
+                if (result.error) {
+                    alert(result.error.message);
+                }
+            }).catch(function(err) {
+                console.error('Error:', err);
+                alert('Error: ' + err.message);
+            });
+        });
+        
+        console.log('Event listener added');
+    </script>
+</body>
+</html>
